@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+
+<body class="auth-body">
+    <div class="form-container">
+        <h2>Đăng ký</h2>
+        <form id="registerForm">
+            <input id="name" placeholder="Họ tên" required>
+            <input id="username" placeholder="Tên đăng nhập" required>
+            <input id="password" type="password" placeholder="Mật khẩu" required>
+            <input id="email" type="email" placeholder="Email">
+            <input id="phone_number" placeholder="Số điện thoại">
+            <button type="submit">Đăng ký</button>
+        </form>
+        <div id="message"></div>
+        <div class="toggle-link">Đã có tài khoản? <a href="/login.html">Đăng nhập</a></div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const messageDiv = document.getElementById('message');
+            
+            const name = document.getElementById('name').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const email = document.getElementById('email').value.trim();
+            const phone_number = document.getElementById('phone_number').value.trim();
+            
+            if (!name || !username || !password) {
+                messageDiv.innerText = 'Vui lòng điền đầy đủ thông tin bắt buộc';
+                messageDiv.style.color = 'red';
+                return;
+            }
+            
+            if (password.length < 6) {
+                messageDiv.innerText = 'Mật khẩu phải có ít nhất 6 ký tự';
+                messageDiv.style.color = 'red';
+                return;
+            }
+            
+            messageDiv.innerText = 'Đang đăng ký...';
+            messageDiv.style.color = 'blue';
+            
+            try {
+                const body = {
+                    name: name,
+                    username: username,
+                    password: password,
+                    email: email,
+                    phone_number: phone_number
+                };
+                
+                console.log('Sending registration data:', body);
+                
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                
+                console.log('Response status:', res.status);
+                
+                const data = await res.json();
+                console.log('Response data:', data);
+                
+                if (res.ok) {
+                    messageDiv.innerText = 'Đăng ký thành công! Đang chuyển hướng...';
+                    messageDiv.style.color = 'green';
+                    localStorage.setItem('token', data.token);
+                    setTimeout(() => {
+                        window.location.href = '/home.html';
+                    }, 1000);
+                } else {
+                    messageDiv.innerText = data.message || 'Lỗi đăng ký';
+                    messageDiv.style.color = 'red';
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                messageDiv.innerText = 'Lỗi kết nối: ' + error.message;
+                messageDiv.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+
+</html>

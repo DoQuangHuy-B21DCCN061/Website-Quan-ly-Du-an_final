@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Quản lý Nhân viên và Dự án</title>
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/project.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="home-body">
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Chức năng</h2>
+            <ul>
+                <li id="menu-employee"><a href="#">Quản lý nhân viên</a></li>
+                <li id="menu-techstack"><a href="#">Quản lý tech stack</a></li>
+                <li id="menu-project"><a href="#">Quản lý dự án</a></li>
+                <li id="menu-center"><a href="#">Quản lý trung tâm</a></li>
+                <li id="menu-client"><a href="#">Quản lý khách hàng</a></li>
+                <li><a href="#" onclick="logout()">Đăng xuất</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div id="content"></div>
+        </main>
+    </div>
+
+    <script type="module" src="/js/home.js"></script>
+</body>
+</html>
